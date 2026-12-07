@@ -1,5 +1,4 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
 import type { Project } from '../../data/portfolio'
 import Tag from '../Tag/Tag'
 import './ProjectCard.css'
