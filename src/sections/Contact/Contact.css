@@ -1,0 +1,125 @@
+.contact__card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+/* Top: status, headline, email + actions */
+.contact__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-6);
+  padding: var(--space-8);
+}
+
+.contact__status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.2rem 0.75rem;
+  margin-bottom: var(--space-4);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--chip-bg);
+  color: var(--chip-text);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.contact__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34d399;
+}
+
+.contact__headline {
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.contact__roles {
+  margin-top: var(--space-1);
+  color: var(--text-muted);
+  max-width: 46ch;
+}
+.contact__email {
+  display: inline-block;
+  margin-top: var(--space-4);
+  color: var(--accent-text);
+  font-weight: 500;
+  border-bottom: 1px solid var(--border);
+  transition: border-color var(--transition);
+}
+.contact__email:hover {
+  border-color: var(--accent-text);
+}
+
+.contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* Bottom: facts row */
+.contact__facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  border-top: 1px solid var(--border);
+}
+.contact__fact {
+  padding: var(--space-4) var(--space-8);
+}
+.contact__fact + .contact__fact {
+  border-left: 1px solid var(--border);
+}
+.contact__fact dt {
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+}
+.contact__fact dd {
+  margin: var(--space-1) 0 0;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.contact__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+}
+.contact__links a:hover {
+  color: var(--accent-text);
+}
+
+/* Tablet: facts become 2x2 */
+@media (max-width: 860px) {
+  .contact__facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .contact__fact:nth-child(odd) {
+    border-left: none;
+  }
+  .contact__fact:nth-child(n + 3) {
+    border-top: 1px solid var(--border);
+  }
+}
+
+/* Mobile: tighter padding, stacked buttons */
+@media (max-width: 520px) {
+  .contact__top {
+    padding: var(--space-6);
+  }
+  .contact__fact {
+    padding: var(--space-4) var(--space-6);
+  }
+  .contact__actions {
+    width: 100%;
+  }
+  .contact__actions .btn {
+    flex: 1;
+  }
+}

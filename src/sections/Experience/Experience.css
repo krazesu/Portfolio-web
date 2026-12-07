@@ -1,0 +1,54 @@
+.experience__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-12) var(--space-16);
+}
+.experience__col-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: var(--space-6);
+}
+
+/* Real chronological sequence, so a vertical line is meaningful here */
+.timeline {
+  position: relative;
+  border-left: 1px solid var(--border);
+  margin-left: 4px;
+}
+.timeline__item {
+  position: relative;
+  padding: 0 0 var(--space-8) var(--space-6);
+}
+.timeline__item:last-child {
+  padding-bottom: 0;
+}
+.timeline__item::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 0.5rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.timeline__period {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+.timeline__title {
+  margin-top: var(--space-1);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+.timeline__org {
+  color: var(--accent-text);
+  font-size: 0.9375rem;
+}
+.timeline__desc {
+  white-space: pre-line;
+  margin-top: var(--space-2);
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+  max-width: 50ch;
+}

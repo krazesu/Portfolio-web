@@ -1,0 +1,73 @@
+.about__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: var(--space-16);
+  align-items: center;
+}
+
+.about__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 62ch;
+  color: var(--text-muted);
+}
+
+.about__photo {
+  width: 100%;
+  max-width: 340px;
+  justify-self: end;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 15%;   /* keeps the face in frame, lower the % to show more headroom */
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+/* Facts strip */
+.about__facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: var(--space-12) 0 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.about__fact {
+  padding: var(--space-4) var(--space-6);
+}
+.about__fact + .about__fact {
+  border-left: 1px solid var(--border);
+}
+.about__fact dt {
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+}
+.about__fact dd {
+  margin: var(--space-1) 0 0;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Tablet: stack photo under text, facts become 2x2 */
+@media (max-width: 860px) {
+  .about__top {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+  .about__photo {
+    justify-self: start;
+    max-width: 300px;
+  }
+  .about__facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .about__fact:nth-child(odd) {
+    border-left: none;
+  }
+  .about__fact:nth-child(n + 3) {
+    border-top: 1px solid var(--border);
+  }
+}
