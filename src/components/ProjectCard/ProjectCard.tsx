@@ -63,7 +63,10 @@ export default function ProjectCard({ project }: { project: Project }) {
       <footer className="project-card__links">
         {repoUrl && <a href={repoUrl} className="project-card__primary" target="_blank" rel="noreferrer noopener">View project</a>}
         {liveUrl && <a href={liveUrl} target="_blank" rel="noreferrer noopener">Live site</a>}
+
+        
         {/*
+        Different project page
         <Link to={`/projects/${slug}`} className="project-card__primary">View project</Link>
         {liveUrl && <a href={liveUrl} target="_blank" rel="noreferrer noopener">Live site</a>}
         {repoUrl && <a href={repoUrl} target="_blank" rel="noreferrer noopener">Source</a>}
